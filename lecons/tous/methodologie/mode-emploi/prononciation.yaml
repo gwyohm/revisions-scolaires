@@ -1,0 +1,7 @@
+# Prononciation propre au mode d'emploi (complète shared/pronunciation.yaml).
+fr:
+  words:
+    README: "ride-mi"
+    macOS: "mac O S"
+    PDF: "P D F"
+  patterns: []

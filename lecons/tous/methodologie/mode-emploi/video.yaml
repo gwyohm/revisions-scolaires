@@ -1,0 +1,9 @@
+# Ordre des scènes (lu par « lecon render »). Le carton d'ouverture est ajouté automatiquement.
+scenes:
+  - 01_accroche:Accroche
+  - 02_installer:Installer
+  - 03_demander:Demander
+  - 04_script:Script
+  - 05_fabrication:Fabrication
+  - 06_regles:Regles
+  - 07_retenir:Retenir

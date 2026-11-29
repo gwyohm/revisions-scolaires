@@ -1,0 +1,18 @@
+# Fiche de la leçon (fiche de cadrage validée). « lecon new » remplit titre, niveau, matiere et cree_le.
+titre: "Leçons en vidéo : mode d'emploi" # affiché sur le carton d'ouverture
+niveau: tous                            # shared/referentiel.yaml → niveaux (doit correspondre au chemin)
+matiere: methodologie                   # shared/referentiel.yaml → matieres (doit correspondre au chemin)
+statut: rendu                       # cadrage → transcription → script → script-valide → rendu
+objectif: revision                      # revision | controle | difficulte
+adresse: vous                           # vidéo destinée aux parents
+precision: ""                           # détail de l'objectif : difficulté ciblée, date et périmètre du contrôle…
+perimetre:
+  inclus: [ce que produit le projet, installation, demander une vidéo, script validé, fabrication, règles]
+  exclus: [composants Manim, configuration des voix, écriture d'une scène à la main (README)]
+duree_visee: "2 min 30"
+cree_le: 2026-11-29                     
+sources: []                             # fichiers de sources/ (photos, hors git), dans l'ordre de lecture
+publier:                                # copies versionnées des rendus (seule leçon partagée dans git)
+  video: docs/mode-emploi.mp4
+  fiche: docs/mode-emploi.pdf
+  apercus: docs/

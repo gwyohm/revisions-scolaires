@@ -1,0 +1,50 @@
+# Fiche du mode d'emploi (PDF) : contenu tiré du script validé (PROMPT.md, 2026-11-29), sans fait nouveau.
+
+retenir:
+  - "**./lecon setup** : prépare le poste, une seule fois (Linux, macOS, Windows)."
+  - "Dans **Claude Code** : un thème en une phrase, ou des **photos** de la leçon dans inbox/."
+  - "Vous validez la **fiche de cadrage**, puis le **script** : rien n'est animé avant."
+  - "Claude **anime**, **contrôle** image par image, puis produit la **vidéo** et la **fiche PDF**."
+
+cartes:
+  - titre: "Le script et ses sources"
+    couleur: "#2563B8"
+    legende: "La **leçon du professeur** fait foi, le **programme officiel** fixe les limites, les **ajouts de Claude** sont marqués."
+  - titre: "Synchronisation"
+    couleur: "#2F9E44"
+    legende: "Chaque animation démarre sur le **mot** qui la nomme ; ce que dit la voix, l'écran le montre."
+  - astuce: "Aucune donnée personnelle (prénom, école) dans les fichiers ou les vidéos : les photos restent sur votre poste."
+
+carte_mentale:
+  centre: "Leçons en vidéo"
+  branches:
+    - titre: "Installer"
+      couleur: "#2563B8"
+      items:
+        - "**./lecon setup**, une fois"
+        - "Linux, macOS, Windows"
+        - "Puis Claude Code dans le dossier"
+    - titre: "Demander"
+      couleur: "#E8590C"
+      items:
+        - "Un thème en une phrase"
+        - "Ou des photos dans inbox/"
+        - "Fiche de cadrage à valider"
+    - titre: "Le script"
+      couleur: "#7048E8"
+      items:
+        - "Chaque phrase de la voix"
+        - "Leçon, programme, ajouts marqués"
+        - "Validé avant toute animation"
+    - titre: "La fabrication"
+      couleur: "#2F9E44"
+      items:
+        - "Animation calée sur la voix"
+        - "Contrôle image par image"
+        - "Vidéo en chapitres + fiche PDF"
+    - titre: "Les règles"
+      couleur: "#E03131"
+      items:
+        - "Aucune donnée personnelle"
+        - "Tout est dessiné"
+        - "La leçon fait foi"

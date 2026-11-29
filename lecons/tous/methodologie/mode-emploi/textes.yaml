@@ -1,0 +1,77 @@
+# Textes du mode d'emploi : recopie EXACTE du script validé (PROMPT.md, 2026-11-29), au vouvoiement (adresse: vous).
+# vo_xx : narration (lue, jamais affichée) ; [#nom] : repère de synchronisation (non lu).
+
+chapitre:
+  01_accroche: "Introduction"
+  02_installer: "Installer"
+  03_demander: "Demander une vidéo"
+  04_script: "Le script"
+  05_fabrication: "La fabrication"
+  06_regles: "Les règles"
+  07_retenir: "À retenir"
+
+accroche:
+  cahier: "Les fractions"
+  video: "une vidéo"
+  fiche: "une fiche à imprimer"
+  vo_01: "[#enfant]Votre enfant rentre avec une leçon à réviser. [#seul]Il est seul devant son cahier."
+  vo_02: "Ce projet lui prépare [#video]une vidéo de quelques minutes qui explique l'essentiel, avec les mots de son professeur. [#fiche]Et une fiche à imprimer : ce qu'il faut retenir, et une carte mentale."
+
+installer:
+  os_1: "Linux"
+  os_2: "macOS"
+  os_3: "Windows"
+  setup: "./lecon setup"
+  item_1: "Python et Manim"
+  item_2: "la voix"
+  item_3: "les polices"
+  item_4: "ffmpeg"
+  claude: "claude"
+  vo_01: "[#os]Le projet fonctionne sous Linux, macOS et Windows. [#setup]Une seule commande prépare tout : [#python]Python, Manim pour les animations, [#voix]la voix, [#polices]les polices."
+  vo_02: "Ensuite, [#claude]vous ouvrez Claude Code dans le dossier du projet. [#travail]C'est lui qui va travailler."
+
+demander:
+  bulle: "Fais une vidéo sur les fractions en 6e"
+  inbox: "inbox"
+  ligne_1: "Matière : maths"
+  ligne_2: "Niveau : 6e"
+  ligne_3: "Durée : ≈ 4 min"
+  valide: "validé"
+  vo_01: "[#deux]Deux façons de demander. [#theme]Vous donnez un thème, en une phrase. [#photos]Ou vous déposez des photos de sa leçon dans le dossier inbox."
+  vo_02: "[#deduit]Claude déduit la matière, le niveau, ce qu'il faut traiter, et transcrit le cahier. [#fiche]Il vous présente une fiche de cadrage : [#valide]vous la validez en un message."
+
+script:
+  titre: "Script"
+  source_1: "leçon du professeur"
+  source_2: "programme officiel"
+  source_3: "ajout de Claude"
+  tampon: "validé par vous"
+  vo_01: "[#script]Avant toute animation, Claude écrit le script : chaque phrase que dira la voix."
+  vo_02: "[#lecon]La leçon du professeur fait foi. [#programme]Le programme officiel fixe les limites. [#ajout]Et ce que Claude ajoute, un exemple ou une astuce, est marqué."
+  vo_03: "[#relire]Vous relisez ce script [#valide]et vous le validez. Rien n'est animé avant."
+
+fabrication:
+  deborde: "un texte qui déborde"
+  voix: "voix ≠ écran"
+  render: "./lecon render"
+  fiche_cmd: "./lecon fiche"
+  chapitres: "chapitres"
+  pdf: "PDF"
+  vo_01: "Ensuite, Claude anime chaque scène. Chaque animation démarre sur le mot qui la nomme. Regardez : [#partage]on partage une tablette en quatre parts. [#prend]On en prend trois. [#ecrit]On écrit trois quarts."
+  vo_02: "[#verifie]Puis il vérifie lui-même le résultat, image par image : [#deborde]un texte qui déborde, [#voix]ou une voix qui dit autre chose que l'écran, [#corrige]et il corrige."
+  vo_03: "Enfin, [#commandes]deux commandes produisent [#video]la vidéo, découpée en chapitres, [#fiche]et la fiche à imprimer."
+
+regles:
+  perso: "aucune donnée personnelle"
+  dessine: "tout est dessiné"
+  lecon: "la leçon fait foi"
+  vo_01: "[#trois]Trois règles ne changent jamais. [#perso]Aucune donnée personnelle : ni le prénom de votre enfant, ni son école, dans les fichiers ou les vidéos."
+  vo_02: "[#dessine]Tout est dessiné : pas de photo, pas d'image prise sur internet. [#lecon]Et si le script n'est pas d'accord avec la leçon, Claude vous le signale, il ne corrige pas en silence."
+
+retenir:
+  points:
+    - "./lecon setup : prépare le poste (une fois)."
+    - "Dans Claude Code : un thème, ou des photos dans inbox/."
+    - "Vous validez la fiche de cadrage, puis le script."
+    - "Claude anime, contrôle, puis produit la vidéo et la fiche PDF."
+  vo_01: "Voici l'essentiel. Le mode d'emploi complet est dans le fichier README du projet, et cet écran est repris dans la fiche PDF. Bonnes révisions !"
