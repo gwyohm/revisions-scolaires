@@ -1,0 +1,10 @@
+# Ordre des scènes (lu par « lecon render »). Une entrée « fichier:Classe » par scène, fichier = scenes/<fichier>.py.
+# Chaque scène = un chapitre de la vidéo ; son titre est la clé chapitre.<fichier> de textes.yaml.
+# Le carton d'ouverture (matière, niveau, titre) est ajouté automatiquement : ne pas le déclarer ici.
+scenes:
+  - 01_accroche:Accroche
+  - 02_notion:Notion
+  - 03_exemples:Exemples
+  - 04_pieges:Pieges
+  - 05_a_toi:AToi
+  - 06_retenir:Retenir

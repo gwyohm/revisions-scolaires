@@ -1,0 +1,11 @@
+# Prononciation propre à cette leçon (complète ou remplace shared/pronunciation.yaml ; « mot: mot » neutralise
+# une règle partagée). ./lecon check signale les sigles, symboles et signes restant dans la narration.
+# Essai : ./lecon say --lecon <niveau>/<matiere>/<slug> "texte"
+#
+# words    : mot entier (sensible à la casse) → graphie prononcée.       Cl: "C L"
+# patterns : expression régulière → graphie prononcée (cas selon le contexte).
+#            - { regex: "(\\d+) ?cl\\b", dire: "\\1 centilitres" }
+
+fr:
+  words: {}
+  patterns: []

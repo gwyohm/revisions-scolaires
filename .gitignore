@@ -1,0 +1,43 @@
+# Environnement Python (recréé par « lecon setup »)
+.venv/
+__pycache__/
+*.pyc
+
+# Rendus et intermédiaires (régénérables)
+build/
+output/
+media/
+
+# Leçons : on partage le moteur, pas les leçons (restent sur le poste).
+# Versionnés : le squelette (_modele) et la vidéo mode d'emploi (tous/methodologie/mode-emploi).
+lecons/*
+!lecons/_modele/
+!lecons/tous/
+lecons/tous/*
+!lecons/tous/methodologie/
+lecons/tous/methodologie/*
+!lecons/tous/methodologie/mode-emploi/
+
+# Données personnelles : photos de leçons et boîte de dépôt (restent sur le poste)
+lecons/*/*/*/sources/
+inbox/*
+!inbox/.gitkeep
+
+# Réglages propres au poste (mots PRIVE, accès Claude Code)
+local.env
+.claude/settings.local.json
+
+# Polices : installées dans le dossier de polices de l'utilisateur par « lecon setup »
+*.otf
+*.ttf
+
+# Secrets éventuels (la clé JSON de compte de service se range hors du projet ; ceci n'est qu'un filet)
+.env
+.env.*
+*service-account*.json
+*credentials*.json
+gcloud*.json
+
+# Divers
+.DS_Store
+*.swp

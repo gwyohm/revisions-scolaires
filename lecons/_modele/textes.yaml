@@ -1,0 +1,42 @@
+# Textes de la leçon : recopie EXACTE du script validé (PROMPT.md). Aucun texte n'est écrit dans les scènes.
+# vo_xx : narration (lue, jamais affichée). Les autres clés : textes à l'écran.
+# [#nom] : repère (non lu) juste avant le mot qui déclenche une animation (self.wait_until_bookmark("nom")).
+# [pause] / [pause 1.5] : silence voulu. Un silence est déjà inséré entre deux phrases et après chaque réplique.
+# Passage dans une autre langue, lu par une voix native : [en]…[/en] (anglais britannique), [es]…[/es]…
+# Les libellés communs (label.*, partie.*) sont dans shared/textes.yaml : ne pas les redéfinir ici.
+
+chapitre:                     # un titre par scène de video.yaml (chapitres du MP4)
+  01_accroche: "Introduction"
+  02_notion: "La notion"
+  03_exemples: "Exemples"
+  04_pieges: "Pièges"
+  05_a_toi: "À toi de jouer"
+  06_retenir: "À retenir"
+
+accroche:
+  question: "Une question qui intrigue ?"
+  vo_01: "Voici une question qui va t'intriguer."
+
+notion:
+  definition: "La définition, mot pour mot comme dans la leçon."
+  vo_01: "Commençons par la définition."
+
+exemples:
+  exemple_1: "Un exemple résolu."
+  vo_01: "Regardons un exemple."
+
+pieges:
+  piege_1: "L'erreur la plus fréquente."
+  vo_01: "Attention à ce piège."
+
+a_toi:
+  enonce: "L'énoncé de l'exercice."
+  reponse: "La réponse."
+  vo_01: "À toi de jouer ! Mets la vidéo sur pause et essaie."
+  vo_02: "Voici la correction."
+
+retenir:
+  points:
+    - "Premier point à retenir."
+    - "Deuxième point à retenir."
+  vo_01: "Voici ce que tu dois retenir. Tu retrouves tout ça dans ta fiche de révision."

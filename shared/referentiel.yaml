@@ -1,0 +1,55 @@
+# Listes fermées : niveaux et matières. Seules ces valeurs sont acceptées dans les chemins
+# lecons/<niveau>/<matiere>/<slug>/ et dans lecon.yaml (contrôlé par « lecon new » et « lecon check »).
+# Ajouter une valeur ici plutôt que d'inventer une variante (pas de « math » à côté de « maths »).
+
+niveaux:            # code → libellé affiché (ordre scolaire)
+  cp: "CP"
+  ce1: "CE1"
+  ce2: "CE2"
+  cm1: "CM1"
+  cm2: "CM2"
+  6e: "6e"
+  5e: "5e"
+  4e: "4e"
+  3e: "3e"
+  2nde: "2nde"
+  1re: "1re"
+  terminale: "Terminale"
+  tous: "Tous niveaux"       # méthodologie, mode d'emploi du projet
+
+matieres:           # code → libellé affiché, couleur des titres (charte « tableau clair »), langue étudiée éventuelle
+  maths:            { libelle: "Mathématiques",        couleur: "#2563B8" }
+  francais:         { libelle: "Français",             couleur: "#C2362F" }
+  histoire-geo:     { libelle: "Histoire-Géographie",  couleur: "#2E8B57" }
+  emc:              { libelle: "Enseignement moral et civique", couleur: "#3A7D7B" }
+  svt:              { libelle: "SVT",                  couleur: "#5E8C1F" }
+  physique-chimie:  { libelle: "Physique-Chimie",      couleur: "#7B4BB7" }
+  technologie:      { libelle: "Technologie",          couleur: "#B26A00" }
+  sciences:         { libelle: "Sciences",             couleur: "#5E8C1F" }   # primaire (sciences et technologie)
+  anglais:          { libelle: "Anglais",              couleur: "#1F4E99", langue: en }
+  espagnol:         { libelle: "Espagnol",             couleur: "#C25A00", langue: es }
+  allemand:         { libelle: "Allemand",             couleur: "#8A6D00", langue: de }
+  italien:          { libelle: "Italien",              couleur: "#2E7D32", langue: it }
+  latin:            { libelle: "Latin",                couleur: "#8B5A2B" }
+  ses:              { libelle: "SES",                  couleur: "#A23B72" }
+  snt:              { libelle: "SNT",                  couleur: "#00838F" }
+  philo:            { libelle: "Philosophie",          couleur: "#5D4037" }
+  musique:          { libelle: "Éducation musicale",   couleur: "#AD1457" }
+  arts-plastiques:  { libelle: "Arts plastiques",      couleur: "#E65100" }
+  methodologie:     { libelle: "Méthodologie",         couleur: "#455A64" }   # apprendre à apprendre, mode d'emploi
+
+statuts:            # cycle de vie d'une leçon (champ « statut » de lecon.yaml)
+  - cadrage         # fiche de cadrage à valider
+  - transcription   # transcription des sources à relire
+  - script          # PROMPT.md écrit, en attente de validation
+  - script-valide   # validé : production des scènes autorisée
+  - rendu           # MP4 final produit
+
+adresses:           # champ « adresse » de lecon.yaml : à qui parle la vidéo
+  - tu              # l'enfant (par défaut)
+  - vous            # les parents, un adulte (mode d'emploi du projet)
+
+objectifs:          # champ « objectif » de lecon.yaml
+  - revision        # révision générale de la leçon
+  - controle        # préparer un contrôle (périmètre exact du contrôle)
+  - difficulte      # cibler une difficulté précise (détail dans « precision »)

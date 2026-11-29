@@ -1,0 +1,14 @@
+# Fiche de la leçon (fiche de cadrage validée). « lecon new » remplit titre, niveau, matiere et cree_le.
+titre: "Titre de la leçon"              # affiché sur le carton d'ouverture
+niveau: 6e                              # shared/referentiel.yaml → niveaux (doit correspondre au chemin)
+matiere: maths                          # shared/referentiel.yaml → matieres (doit correspondre au chemin)
+statut: cadrage                         # cadrage → transcription → script → script-valide → rendu
+objectif: revision                      # revision | controle | difficulte
+adresse: tu                             # tu (l'enfant, par défaut) | vous (parents, adulte)
+precision: ""                           # détail de l'objectif : difficulté ciblée, date et périmètre du contrôle…
+perimetre:
+  inclus: []                            # notions traitées dans la vidéo
+  exclus: []                            # notions volontairement laissées de côté (et pourquoi)
+duree_visee: "4 min"
+cree_le: 2026-01-01
+sources: []                             # fichiers de sources/ (photos, hors git), dans l'ordre de lecture

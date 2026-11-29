@@ -1,0 +1,16 @@
+# Fiche de révision (PDF, « ./lecon fiche ») : contenu tiré du script validé, sans fait nouveau.
+# Mise en forme : **gras**, exposants ^2, ^2+, ^−. Voir shared/fiche/build.py.
+
+retenir:                      # mêmes points que le carton « À retenir », mots clés en gras
+  - "Premier point à retenir, avec un **mot clé**."
+  - "Deuxième point à retenir."
+
+cartes:                       # colonne de droite : encadrés (figure = fonction de fiche_figures.py), astuce
+  - astuce: "le piège le plus fréquent, en une phrase."
+
+carte_mentale:
+  centre: "Titre de la leçon"
+  branches:                   # 3 à 6 branches
+    - {titre: "Notion 1", couleur: "#2563B8", items: ["…", "…"]}
+    - {titre: "Notion 2", couleur: "#E8590C", items: ["…", "…"]}
+    - {titre: "Pièges", couleur: "#D9480F", items: ["…", "…"]}
