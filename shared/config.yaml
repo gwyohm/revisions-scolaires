@@ -1,0 +1,96 @@
+# Voix off — service TTS et voix par langue.
+#
+# service : edge        (voix neuronales Microsoft Edge, gratuites, sans clé, nécessite Internet ; paquet edge-tts)
+#           gcloud      (Google Cloud Text-to-Speech, clé GOOGLE_TTS_API_KEY dans local.env ; SSML : instant exact de
+#                       chaque mot, vrais silences, langue de la voix ; voix Chirp 3 HD : réglages section « gcloud »)
+#           gemini      (Google AI Studio, payant, clé GEMINI_API_KEY dans local.env ; consigne de lecture en langage
+#                       naturel, langue imposée ; instants des mots estimés : réglages dans la section « gemini »)
+#           gtts        (gratuit, nécessite Internet, voix Google Traduction)
+#           silent      (aucun appel réseau : silence de durée estimée, pour itérer vite sur les animations)
+#
+# La variable d'environnement TTS_SERVICE surcharge « service » (« lecon render … --silent » la pose).
+#
+# Narration en français. Dans un texte, un passage dans une autre langue s'écrit [en]…[/en], [es]…[/es]… :
+# il est lu par la voix native de cette langue (cours de langue : vocabulaire, phrases d'exemple).
+# rate : vitesse Edge (« -10% » = un peu plus lent que la normale, pour des élèves qui découvrent la notion).
+#
+# Respiration (retour du parent : « ça manque de respiration ») :
+#   pauses.phrase   silence entre deux phrases d'une même réplique (secondes) ;
+#   pauses.replique silence après chaque réplique, avant la suivante (géré par LeconScene) ;
+#   pauses.apres_nom silence après un nom de point, de vecteur ou de segment suivi d'un mot (retour du parent :
+#                   « on a du mal à comprendre ») ;
+#   [pause] ou [pause 1.5] dans une narration : silence voulu à cet endroit (0,8 s par défaut).
+
+# Voix française : Denise, uniquement française. Les voix « Multilingual » (Vivienne) devinent la langue phrase
+# par phrase et lisaient parfois en russe ou en anglais une phrase pleine de lettres (« k plus k prime ») ;
+# écrire en phonétique ne suffisait pas (retour du parent, 2026-11-29).
+
+service: edge
+
+pauses:
+  phrase: 0.55
+  replique: 0.8
+  apres_nom: 0.1        # + ≈ 0,2 s de silence au début de chaque morceau Edge ; après « A B », « E F G »… suivi d'un mot (voir pause_apres dans prononciation.yaml)
+
+voices:
+  fr:
+    edge: { voice: fr-FR-DeniseNeural, rate: "+8%" }    # uniquement française ; Denise est ≈ 25 % plus lente que Vivienne
+    gcloud: { voice: fr-FR-Chirp3-HD-Erinome, langue: fr-FR }
+    gemini: { voice: Erinome, langue: fr }
+    gtts: { lang: fr, tld: fr }
+    silent: { words_per_second: 2.4 }
+  en:                                           # anglais britannique (choix validé)
+    edge: { voice: en-GB-SoniaNeural, rate: "-10%" }
+    gcloud: { voice: en-GB-Chirp3-HD-Erinome, langue: en-GB }
+    gemini: { voice: Erinome, langue: en }
+    gtts: { lang: en, tld: co.uk }
+    silent: { words_per_second: 2.4 }
+  es:
+    edge: { voice: es-ES-ElviraNeural, rate: "-10%" }
+    gcloud: { voice: es-ES-Chirp3-HD-Erinome, langue: es-ES }
+    gemini: { voice: Erinome, langue: es }
+    gtts: { lang: es, tld: es }
+    silent: { words_per_second: 2.4 }
+  de:
+    edge: { voice: de-DE-KatjaNeural, rate: "-10%" }
+    gcloud: { voice: de-DE-Chirp3-HD-Erinome, langue: de-DE }
+    gemini: { voice: Erinome, langue: de }
+    gtts: { lang: de, tld: de }
+    silent: { words_per_second: 2.4 }
+  it:
+    edge: { voice: it-IT-ElsaNeural, rate: "-10%" }
+    gcloud: { voice: it-IT-Chirp3-HD-Erinome, langue: it-IT }
+    gemini: { voice: Erinome, langue: it }
+    gtts: { lang: it, tld: it }
+    silent: { words_per_second: 2.4 }
+
+# Service gemini (Google AI Studio). Modèles TTS : gemini-2.5-pro-preview-tts (accepte une consigne de lecture ; le
+# meilleur), gemini-2.5-flash-preview-tts (plus rapide, moins cher). Voix : Erinome (choisie), Leda, Sulafat, Kore, Aoede, Charon, Puck…
+# Une requête par phrase (les silences entre phrases et répliques restent ceux de « pauses ») ; les pauses après
+# les noms de points sont demandées dans la consigne. Une réponse « 429 » (quota par minute) est réessayée.
+gemini:
+  model: gemini-2.5-flash-preview-tts   # Pro : 50 requêtes par jour seulement au palier 1 (une par phrase)
+  language_codes: { fr: fr-FR, en: en-GB, es: es-ES, de: de-DE, it: it-IT }
+  style:
+    fr: >-
+      Lis cette phrase en français de France (accent de France métropolitaine, pas québécois), comme un professeur
+      bienveillant qui explique sa leçon à un élève : voix claire et vivante, débit naturel de conversation,
+      bien articulé, sans traîner.
+      Les lettres isolées sont des noms de points, de vecteurs ou de segments (A B, E F G, u, v, k) : prononce-les
+      à la française, et marque une courte pause juste après chaque nom avant de continuer.
+      Dans un calcul, « plus » se prononce « pluss » ; « tous les » se prononce « tou lé ».
+      « si et seulement si » se dit d'une traite, suivi d'une petite pause. Ne lis aucune consigne, seulement le texte.
+    en: >-
+      Read this sentence in clear British English, slowly and warmly, like a teacher explaining a lesson.
+
+# Service gcloud (Google Cloud Text-to-Speech). Voix Chirp 3 HD (mêmes noms que Gemini : Erinome, Leda, Kore…) ou
+# Neural2 / WaveNet / Studio. Une requête par réplique en SSML : repères <mark> (instant de chaque mot), silences
+# <break> (section « pauses »). Si une voix ne renvoie pas les repères, les instants sont estimés.
+gcloud:
+  # decoupage : phrase  (défaut) une requête par phrase, coupée après les noms de points (comme Edge) : chaque
+  #                     morceau démarre à un instant exact ; pour les voix sans repères (Chirp 3 HD : Erinome…)
+  #             passage une requête par réplique en SSML, repère <mark> par mot et silences <break> (Neural2, WaveNet)
+  decoupage: phrase
+  speaking_rate: 1.0      # 1.0 = débit normal de la voix ; 0.9 plus lent
+  apres_nom: 0.3          # découpage « passage » : silence <break> après « A B », « u »…
+  apres_nom_coupe: 0.3    # découpage « phrase » : silence exact entre les morceaux (bords de silence retirés)

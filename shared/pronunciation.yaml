@@ -1,0 +1,26 @@
+# Prononciation forcée de la voix off, par langue (toutes les leçons). Le texte affiché à l'écran n'est pas modifié.
+#
+# « words »    : mots ou symboles entiers remplacés par une graphie prononcée comme voulu (sensible à la casse).
+# « patterns » : expressions régulières { regex, dire }, pour un cas qui dépend du contexte.
+# Pour un cas propre à une leçon, écrire directement la narration comme elle doit être lue
+# (« trois quarts » plutôt que « 3/4 ») : la narration n'est jamais affichée.
+#
+# Essai (joué) : ./lecon say "Le PGCD de 12 et 18"
+
+fr:
+  words:
+    PGCD: "P G C D"
+    PPCM: "P P C M"
+    SVT: "S V T"
+    EMC: "E M C"
+    SES: "S E S"
+    SNT: "S N T"
+    CO2: "C O 2"
+    H2O: "H 2 O"
+  patterns:
+    # « si et seulement si » d'une traite, puis une pause (retour du parent : pause mal placée après le second « si »)
+    - { regex: "\\bsi et seulement si\\b,?", dire: "si-et-seulement-si," }
+    # « tous les », « tous ces »… : « tou » (sans s), jamais « touss » (retour du parent)
+    - { regex: "\\b([Tt])ous (?=(les|ces|mes|tes|ses|nos|vos|leurs)\\b)", dire: "\\1ou " }
+en:
+  words: {}
