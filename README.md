@@ -1,4 +1,296 @@
+# Lessons on video
+
+**English** · [Français](#leçons-en-vidéo)
+
+**Revision videos that explain to a child what they need to remember from a lesson, with a printable PDF
+sheet.** You give a topic ("fractions in 6e") or photos of the exercise book, Claude Code drafts the script,
+the parent approves it, and the project renders the animated video with a voice-over, then the sheet.
+
+<p align="center">
+  <img src="docs/video.png" width="49%" alt="Frame from the user guide video">
+  <img src="docs/fiche-page-1.png" width="49%" alt="“À retenir” page of the PDF sheet">
+</p>
+
+▶ **[The user guide as a video](docs/mode-emploi.mp4)** (2 min 30, in French), made with the project itself,
+and [its PDF sheet](docs/mode-emploi.pdf).
+
+Runs on **Linux, macOS and Windows**. A personal project, not affiliated with any educational publisher.
+This repository holds **the engine**: the lessons you produce stay on your machine, out of git.
+
+> [!NOTE]
+> The videos are made for the French school system: narration, on-screen text and sheets are in French, and
+> levels follow French grades (6e to Terminale). Foreign-language passages are read by a native voice.
+
+---
+
+## What it produces
+
+**An MP4 video** of 3 to 7 minutes (1080p30), always built the same way:
+
+| Chapter | Purpose |
+|---|---|
+| Opening | subject, level, title (3 s) |
+| Hook | a concrete situation that makes the child want to know more |
+| Concept | the definition, with the teacher's words and notation |
+| Examples | one or two worked examples, step by step |
+| Pitfalls | the classic mistakes, shown, crossed out, then corrected |
+| Your turn | an exercise, "pause the video", countdown, solution |
+| Key points | the summary, also printed on the PDF sheet |
+
+- French voice-over, addressing the child informally (*tu*), slightly slowed down, with pauses. Passages in a
+  foreign language are read by a native voice (British English, Spanish, German, Italian).
+- **Each animation starts on the word that names it**: when the voice says "take three of them", the three
+  parts light up at that very moment.
+- Everything is drawn (cream background, one colour per concept, Lexend font). No photos, no images from the web.
+- One chapter per part (in VLC: *Playback › Chapter*). No subtitles.
+
+**A PDF sheet** (A4 landscape, 2 pages): an illustrated "key points" page, then a mind map.
+
+<p align="center">
+  <img src="docs/fiche-page-2.png" width="70%" alt="Mind map from the PDF sheet">
+</p>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Topic<br>or photos of the exercise book"] --> B["Scoping<br>subject, level, scope"]
+    B --> C["Sourced script<br>PROMPT.md"]
+    C -->|approved by the parent| D["Manim scenes<br>+ Edge TTS voice"]
+    D --> E["Visual check<br>frame and sync contact sheets"]
+    E --> F["MP4 + PDF sheet"]
+```
+
+The work is driven by the Claude Code skill [`lecon-video`](.claude/skills/lecon-video/SKILL.md). The parent
+steps in at three points: they approve the scoping sheet, the transcription of the photos (if any) and
+**the script, always**. Then Claude writes the scenes and checks the result itself: it reads contact sheets of
+frames (overflow, overlaps) and sync sheets that put each line of narration next to what the screen shows.
+There is no draft to watch.
+
+### Principles
+
+- **The child's lesson is the reference.** Every statement in the script is tagged: 📘 the teacher's lesson,
+  📋 the official curriculum, 💡 added by Claude. A disagreement with the lesson is flagged, never silently
+  corrected.
+- **The curriculum sets the scope.** Nothing from a higher grade sneaks in.
+- **What the voice says, the screen shows.** At the same moment, with the same numbers.
+- **Results are checked.** Numbers quoted in the script are computed in `donnees.py`, with `assert`s.
+- **No personal data.** The child's name, school and teachers never appear in a versioned file or in a video.
+  The watched words live in `local.env` (not versioned), and `./lecon check` looks for them. Photos stay on
+  the machine (`inbox/`, `sources/`).
+
+## Installation
+
+First, install the following for your system:
+
+| System | Install |
+|---|---|
+| Linux | Python 3, `cairo` and `pango` (`cairo-devel pango-devel` or `libcairo2-dev libpango1.0-dev`), `pkg-config` |
+| macOS | Python 3, then `brew install cairo pango pkg-config` |
+| Windows | Python 3 (`winget install Python.Python.3.12`) |
+
+Then:
+
+```bash
+./lecon setup            # Windows (cmd / PowerShell): lecon setup
+./lecon setup --check    # checks without changing anything
+```
+
+`setup` takes care of everything else:
+
+- a Python 3.12 environment (via uv) with Manim, manim-voiceover, edge-tts and Playwright;
+- Chromium, for the sheets;
+- ffmpeg;
+- the Lexend and Atkinson Hyperlegible fonts (OFL licence, from Google Fonts).
+
+It also asks for the words that must never be published.
+
+The voice needs an Internet connection (Edge TTS, free, no key). `./lecon controle` and `--silent` work
+offline.
+
+## Usage
+
+Open Claude Code in the folder and ask, for example (in English or French):
+
+> make a video on electron configuration, 2nde level
+
+> make a video on the preterite in 4e, he always mixes up *did* and *was*
+
+> I put photos of her lesson in inbox, process them
+
+In photo mode, Claude groups the photos by lesson, infers the subject, level and scope, and transcribes the
+exercise book. The parent approves it all in one go.
+
+### Commands
+
+Every command goes through `./lecon` (Linux, macOS, Git Bash) or `lecon` (Windows).
+
+```bash
+./lecon list                                    # lessons, status, contents of inbox/
+./lecon new 5e/maths/fractions-addition "Additionner des fractions"
+./lecon ranger 5e/maths/fractions-addition inbox/IMG_1234.HEIC   # → sources/ (HEIC converted to JPEG)
+./lecon check 5e/maths/fractions-addition       # texts, markers, personal data, results, pronunciation
+./lecon controle 5e/maths/fractions-addition    # fast silent render + contact sheets in build/…/planches/
+./lecon render 5e/maths/fractions-addition      # final video → output/5e/maths/fractions-addition.mp4
+./lecon render 5e/maths/fractions-addition -ql --scenes 02_notion   # one scene, fast
+./lecon progress                                # in another terminal, left open: every render shows up with its bar
+./lecon fiche 5e/maths/fractions-addition       # sheet → output/5e/maths/fractions-addition.pdf
+./lecon say "On dit [en]Good morning[/en] le matin."                # voice test
+./lecon say --lecon 2nde/physique-chimie/configuration-electronique "l'ion Cl moins"
+./lecon preview PreviewRecap                    # still image of a shared component
+```
+
+Scenes render in parallel (`--jobs N` to cap it). `./lecon progress` shows the progress of every running
+render, even one started by Claude or in another terminal: bar, finished scenes, estimated time left. Manim's
+output goes to `build/<lesson>/<voix|muet>/logs/`. Expect about 2 minutes for a 5-minute video on an 8-core
+machine.
+
+## Writing a scene
+
+Texts are never written in the code: they live in `textes.yaml`, copied from the approved script. A
+`[#name]` marker flags the word an animation must start on. The voice does not read it.
+
+```yaml
+# the lesson's textes.yaml
+fractions:
+  vo_01: "On partage une tablette de chocolat [#parts]en quatre parts égales, et [#prend]on en prend trois."
+```
+
+```python
+# scenes/02_fractions.py
+with self.voiceover(text=t("fractions.vo_01")):
+    self.wait_until_bookmark("parts")
+    self.play(FadeIn(bar), run_time=0.8)                                # the bar, on "en quatre parts"
+    self.wait_until_bookmark("prend")
+    self.play(LaggedStart(*bar.fill(3), lag_ratio=0.4), run_time=1.4)   # the parts, on "on en prend trois"
+```
+
+The engine knows when each word is spoken: Edge TTS provides it. It inserts a silence between two sentences
+and after each line. `[pause]` or `[pause 1.5]` adds a deliberate silence.
+
+### Voice and pronunciation
+
+Three voice services, set in `shared/config.yaml` (`service`) or for a single command with `--service`:
+
+| Service | Cost | Strengths | Limits |
+|---|---|---|---|
+| `edge` (default) | free, no key, sometimes disappointing | exact timing of every word (precise sync) | no fine control: no language tag, pause or phonetics; fixes go through pronunciation rules |
+| `gcloud` (recommended) | paid per character, generous monthly free tier (Google Cloud) | natural voice (Erinome, Chirp 3 HD), forced language, one request per sentence: each chunk starts at an exact time, silences set to the hundredth of a second | Google Cloud project and service account JSON key |
+| `gemini` | paid (Google AI Studio) | reading instructions in natural language (accent, pace, pause after "A B", "plus" read "pluss"), forced language | word timings are estimated; quota of 50 (Pro) or 100 (Flash) requests per day on tier 1: less than one video a day |
+
+> [!WARNING]
+> **The free voice (Edge) is sometimes disappointing.** It is fine to get started, but expect flaws.
+>
+> - **Language switching:** a "multilingual" voice switched to Russian in the middle of a sentence full of
+>   letters ("k plus k prime"). The project therefore uses a French-only voice.
+> - **Misreadings:** "plus" is read "plu" in an addition, "tous les" is read "touss". They have to be fixed by
+>   hand, one rule at a time.
+> - **Approximate pauses:** the pause after a point name ("A B") comes from splitting the sentence. It stays a
+>   little long, and the intonation drops at each cut.
+>
+> Edge accepts no fine control: no forced language, no pause, no phonetics.
+>
+> **Google's voices give better results.** The recommended choice is **Google Cloud Text-to-Speech**
+> (`gcloud`): natural voice, forced language, exact pauses, and a generous monthly free tier. Gemini (AI
+> Studio) reads beautifully, but its daily quota (50 to 100 requests) is not enough for one video a day.
+
+To use Google Cloud (recommended):
+
+1. In the Google Cloud console, create a project with billing enabled. The monthly free tier covers many
+   videos.
+2. Enable the **Cloud Text-to-Speech** API.
+3. Create a service account and its JSON key. Store the file **outside the project**, for example in
+   `~/.config/lecons-video/gcloud-tts.json`.
+4. Add `GOOGLE_APPLICATION_CREDENTIALS=<path to the JSON file>` to `local.env`. A plain API key works too:
+   `GOOGLE_TTS_API_KEY=…`.
+5. `./lecon setup --check` confirms the key is there, without printing it.
+6. Render the video: `./lecon render <lesson> --service gcloud`, which writes `<slug>_gcloud.mp4`. To use it
+   everywhere, set `service: gcloud` in `shared/config.yaml`.
+
+The voice (`fr-FR-Chirp3-HD-Erinome`) and the chunking are set in `shared/config.yaml`, `gcloud` section.
+`phrase` chunking (the default) sends one request per sentence and trims the silence around each chunk: pauses
+are then exactly those of the configuration. `passage` chunking sends one request per line in SSML, with a
+marker per word: it only works with Neural2 and WaveNet voices, because Chirp 3 HD voices ignore markers.
+
+To try Gemini:
+
+1. Create a key in Google AI Studio, on a project with billing (on the free tier, Google may reuse the texts
+   you send).
+2. Add the line `GEMINI_API_KEY=…` to `local.env`, which is not versioned.
+3. `./lecon setup --check` confirms the key is there, without printing it.
+4. Listen to a sample, then render the video:
+
+```bash
+./lecon say --service gemini --lecon 2nde/maths/calcul-vectoriel "Le vecteur A B plus le vecteur B C égale le vecteur A C."
+./lecon render 2nde/maths/calcul-vectoriel --service gemini     # → output/…/calcul-vectoriel_gemini.mp4
+```
+
+The test video gets the `_gemini` suffix, so the reference one is not overwritten. To use it everywhere, set
+`service: gemini` in `shared/config.yaml`. The model (Flash), the voice (Erinome) and the reading instructions
+are in the `gemini` section of the same file.
+
+Edge voices: FR `fr-FR-DeniseNeural` (a French-only voice: the "multilingual" voices switched language on
+sentences full of letters), EN `en-GB-SoniaNeural`, ES, DE and IT planned.
+
+- Silences: between two sentences, after each line, and after a point or vector name followed by a word
+  (`pauses` section of `shared/config.yaml`). `[pause]` or `[pause 1.5]` adds a deliberate silence.
+- `shared/pronunciation.yaml`: rules for every lesson (`PGCD` → "P G C D", "si et seulement si", "tous les"
+  read "tou").
+- `<lesson>/prononciation.yaml`: rules for one lesson, which add to or override the shared ones. For example,
+  in chemistry, `Cl: "C L"`, while elsewhere "cl" stays "centilitre". A rule can also be a regular expression
+  (`patterns`) when it depends on context: "plus" read "plusse" in an addition, but not in "deux fois plus
+  long".
+- `./lecon check` lists the acronyms, symbols and signs no rule covers yet.
+
+## Repository layout
+
+```
+lecon.py, lecon, lecon.cmd     single command, cross-platform
+shared/
+  theme.py                     "tableau clair" style: colours, sizes, font
+  textes.py, textes.yaml       shared texts + merge with the lesson's own
+  voice.py, config.yaml        voice-over: languages, pauses, word timings, pronunciation
+  referentiel.yaml             levels, subjects (and their colour), statuses
+  components/                  reusable Manim components: callouts, countdown,
+                               fractions, place-value chart, electron configurations…
+  fiche/                       HTML/CSS template for the PDF sheet
+  tools/                       checks, MP4 + chapters assembly, contact sheets, previews
+lecons/
+  _modele/                     skeleton copied by "lecon new"
+  <level>/<subject>/<slug>/
+    lecon.yaml                 lesson card: subject, level, scope, goal, status
+    PROMPT.md                  sourced script (📘 📋 💡), approved by the parent
+    textes.yaml                narration and on-screen text
+    prononciation.yaml         lesson-specific pronunciation rules (optional)
+    donnees.py                 results checked by assert (optional)
+    scenes/, video.yaml        one scene per chapter
+    fiche.yaml, fiche_figures.py   PDF sheet
+    NOTES.md                   decisions, pitfalls, feedback
+.claude/skills/lecon-video/    the method Claude follows for every lesson
+```
+
+Not versioned: the lessons (except `_modele` and the user guide, `lecons/tous/methodologie/mode-emploi`),
+`inbox/`, `build/`, `output/` and `local.env`. The `publier` field in `lecon.yaml` copies the user guide's
+renders into `docs/`.
+
+## Credits
+
+- [Manim Community](https://www.manim.community/) (MIT) and
+  [manim-voiceover](https://github.com/ManimCommunity/manim-voiceover) (MIT): animation and voice-over;
+- [edge-tts](https://github.com/rany2/edge-tts) (LGPL-3.0): Microsoft Edge neural voices;
+- [Lexend](https://www.lexend.com/) and
+  [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) (SIL OFL 1.1): fonts;
+- [Playwright](https://playwright.dev/) (Apache-2.0): PDF sheet rendering.
+
+## Licence
+
+[MIT](LICENSE) for the engine. The lessons you produce stay on your machine and are not part of the repository.
+
+---
+
 # Leçons en vidéo
+
+[English](#lessons-on-video) · **Français**
 
 **Des vidéos de révision qui expliquent à un enfant ce qu'il doit retenir de sa leçon, avec une fiche PDF à
 imprimer.** On donne un thème (« les fractions en 6e ») ou des photos du cahier, Claude Code prépare le script,
